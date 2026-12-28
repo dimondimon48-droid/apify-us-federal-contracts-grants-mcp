@@ -1,0 +1,14 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US Federal Contracts & Grants Output",
+  "description": "Normalized USASpending.gov contract awards and Grants.gov funding opportunities.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Federal Contracts & Grants Dataset",
+      "description": "Dataset items containing federal awards, open grants, agencies, amounts, dates, direct links, and Markdown summaries.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
