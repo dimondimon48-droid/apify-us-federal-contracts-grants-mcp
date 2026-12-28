@@ -1,0 +1,81 @@
+{
+  "title": "US Federal Contracts & Grants Intel Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Search Mode",
+      "type": "string",
+      "description": "Choose both to search contracts and grants together, contracts for USASpending.gov awards, or grants for Grants.gov opportunities.",
+      "enum": ["both", "contracts", "grants"],
+      "enumTitles": ["Both Contracts & Grants", "Federal Contracts (USASpending)", "Federal Grants (Grants.gov)"],
+      "default": "both",
+      "editor": "select"
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Topic or technology keyword (e.g., artificial intelligence, cybersecurity, biotech, solar).",
+      "default": "artificial intelligence",
+      "editor": "textfield"
+    },
+    "limit": {
+      "title": "Max Records Per Source",
+      "type": "integer",
+      "description": "Maximum number of awards and/or grant opportunities returned per source (1-100).",
+      "default": 25,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "oppStatuses": {
+      "title": "Grant Status Filter",
+      "type": "string",
+      "description": "Used for Grants.gov queries: posted, forecasted, or posted|forecasted.",
+      "enum": ["posted", "forecasted", "posted|forecasted"],
+      "default": "posted",
+      "editor": "select"
+    },
+    "agencyCode": {
+      "title": "Grant Agency Code (Optional)",
+      "type": "string",
+      "description": "Optional Grants.gov agency filter code (e.g., NSF, DOD, HHS, DOE, NASA).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "recipient": {
+      "title": "Contract Recipient Filter (Optional)",
+      "type": "string",
+      "description": "Optional vendor/company name filter for USASpending.gov contract awards.",
+      "default": "",
+      "editor": "textfield"
+    },
+    "minAwardAmount": {
+      "title": "Min Contract Award USD (Optional)",
+      "type": "integer",
+      "description": "Filter USASpending.gov contracts at or above this USD amount (0 = no minimum).",
+      "default": 0,
+      "minimum": 0
+    },
+    "startDate": {
+      "title": "Contract Start Date (Optional)",
+      "type": "string",
+      "description": "Optional YYYY-MM-DD start date filter (use together with endDate).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "endDate": {
+      "title": "Contract End Date (Optional)",
+      "type": "string",
+      "description": "Optional YYYY-MM-DD end date filter (use together with startDate).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "includeMarkdownSummary": {
+      "title": "Include LLM / MCP Markdown Summary",
+      "type": "boolean",
+      "description": "Attaches a concise markdown_summary field per record for AI agents and automated digests.",
+      "default": true
+    }
+  },
+  "required": ["mode"]
+}
