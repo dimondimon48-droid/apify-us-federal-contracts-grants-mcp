@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "record_type": { "type": "string", "description": "federal_contract or federal_grant." },
+      "title_or_recipient": { "type": "string", "description": "Grant title or contract recipient name." },
+      "agency": { "type": "string", "description": "Awarding US federal agency." },
+      "amount_or_status": { "type": "string", "description": "Formatted USD award amount or grant status." },
+      "date_info": { "type": "string", "description": "Contract performance period or grant close date." },
+      "award_id": { "type": "string", "description": "USASpending Award ID." },
+      "award_amount_usd": { "type": "number", "description": "Numeric USD contract value." },
+      "opportunity_number": { "type": "string", "description": "Grants.gov opportunity number." },
+      "naics_code": { "type": "string", "description": "Contract NAICS code." },
+      "source_url": { "type": "string", "description": "Direct USASpending or Grants.gov URL." },
+      "markdown_summary": { "type": "string", "description": "Compact LLM-ready Markdown summary." }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Federal Intel Overview",
+      "transformation": {
+        "fields": ["record_type", "title_or_recipient", "agency", "amount_or_status", "date_info", "source_url"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "record_type": { "label": "Type", "format": "text" },
+          "title_or_recipient": { "label": "Title / Recipient", "format": "text" },
+          "agency": { "label": "Agency", "format": "text" },
+          "amount_or_status": { "label": "Value / Status", "format": "text" },
+          "date_info": { "label": "Dates", "format": "text" },
+          "source_url": { "label": "Source URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
